@@ -87,7 +87,7 @@ footer{text-align:center;color:#b99f7d;font-size:12px;padding:0 14px 30px;line-h
 
 <section class="floor">
  <div class="card"><h3>🪑 Pick your table</h3><p>Every table faces a different screen. Tap a table up top — or tap any TV on the wall — and that sport takes over the big screen with sound.</p></div>
- <div class="card"><h3>📺 Every screen, different game</h3><p>Football, hoops, hockey, baseball, soccer, F1, tennis and golf, all playing at once like a real bar on a Sunday. Hit ⏭ on a TV to change its highlight.</p></div>
+ <div class="card"><h3>📺 Every screen, different game</h3><p>Football, hoops, hockey, baseball, soccer, racing, tennis and golf, all playing at once like a real bar on a Sunday. Hit ⏭ on a TV to change its highlight.</p></div>
  <div class="card"><h3>✅ Official highlights only</h3><p>Every screen is an official league or tour highlight, embedded the legal way. No pirated streams, no fake “live” games — just the good stuff, on every wall.</p></div>
 </section>
 
@@ -97,12 +97,12 @@ footer{text-align:center;color:#b99f7d;font-size:12px;padding:0 14px 30px;line-h
 
 <script>
 const SCREENS=[
- {sport:"🏈 Football",table:"Table 1",src:"NFL",videos:["dqEHbQ9i1bI","PcIhkFSZA_k","_TACvHnbng8"]},
+ {sport:"🏈 Football",table:"Table 1",src:"CBS Sports",videos:["HydGQehXwkc","_vJqjP2PW5c","gU4tKESFvnc"]},
  {sport:"🏀 Hoops",table:"Table 2",src:"NBA on NBC",videos:["bZ__J3cOy-0","vtC3YEumZRU","CT_jq5ZItqw"]},
  {sport:"🏒 Hockey",table:"Table 3",src:"NHL",videos:["4JhPvy5zo3k","HTaaoqWyKtI","0szT-wQFxF8","Ou18LZHEddw"]},
  {sport:"⚾ Baseball",table:"Table 4",src:"MLB teams",videos:["hypOD8m1YZI","XOcyR8qkKC4","Q-yF-NaIOck"]},
  {sport:"⚽ Soccer",table:"Table 5",src:"Premier League",videos:["q2NAxZXM52w","QxFm3IAXOl0"]},
- {sport:"🏎️ F1 Racing",table:"Table 6",src:"FORMULA 1",videos:["gYVEQWkpIMA","G_FfByX4QBI","vEg5tEG0kSw"]},
+ {sport:"🏎️ Racing",table:"Table 6",src:"NASCAR on NBC",videos:["DoYthpR8ywM","GgS4oSfS69Y"]},
  {sport:"🎾 Tennis",table:"Table 7",src:"Tennis TV",videos:["7d9hWKLCC4E","JxFhqkf0Xqs"]},
  {sport:"⛳ Golf",table:"Table 8",src:"PGA TOUR",videos:["agsm-s-Fjug","S1hZrv04niM","BA7qumLMEm4"]},
 ];
@@ -119,7 +119,7 @@ SCREENS.forEach((s,i)=>{
  const t=document.createElement('button');t.textContent=`🪑 ${s.table} · ${s.sport}`;t.id='tab'+i;t.onclick=()=>pickTable(i,true);
  tables.appendChild(t);
 });
-document.getElementById('tickerText').textContent=("  🏈 FOOTBALL  •  🏀 HOOPS  •  🏒 HOCKEY  •  ⚾ BASEBALL  •  ⚽ SOCCER  •  🏎️ F1  •  🎾 TENNIS  •  ⛳ GOLF  •  OFFICIAL HIGHLIGHTS ON EVERY SCREEN  •  PICK YOUR TABLE  •").repeat(2);
+document.getElementById('tickerText').textContent=("  🏈 FOOTBALL  •  🏀 HOOPS  •  🏒 HOCKEY  •  ⚾ BASEBALL  •  ⚽ SOCCER  •  🏎️ RACING  •  🎾 TENNIS  •  ⛳ GOLF  •  OFFICIAL HIGHLIGHTS ON EVERY SCREEN  •  PICK YOUR TABLE  •").repeat(2);
 
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
 function loadAPI(){if(window.YT&&YT.Player){startWall();return}const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
