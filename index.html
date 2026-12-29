@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120a06">
+<meta name="description" content="A virtual sports bar: a wall of screens, a different sport on every screen. Pick your table, tap a screen, watch it big with sound. Official highlights only.">
+<title>SPORTS BAR — Wall of Screens</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{background:#120a06;color:#fff7e8;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:#ffd166}
+.brick{background:
+ radial-gradient(1200px 500px at 50% -100px,rgba(255,140,0,.28),transparent 60%),
+ linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.75)),
+ repeating-linear-gradient(0deg,#3a1d12 0 34px,#2a140c 34px 38px),
+ repeating-linear-gradient(90deg,#3a1d12 0 92px,#241009 92px 96px);
+ min-height:100vh}
+header{text-align:center;padding:22px 14px 8px}
+.neon{font-size:clamp(38px,9vw,84px);font-weight:900;letter-spacing:.06em;line-height:.95;color:#fff;
+ text-shadow:0 0 6px #ffcf5c,0 0 18px #ff9f1a,0 0 42px #ff6b00,0 0 80px #ff3d00}
+.neon span{color:#bffcff;text-shadow:0 0 6px #7df9ff,0 0 18px #00c2ff,0 0 42px #0077ff}
+.tag{margin-top:8px;font-size:clamp(14px,3.4vw,19px);color:#ffe2b0;font-weight:600}
+.sub{margin-top:4px;font-size:13px;color:#d8c3a5}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:14px 12px 4px}
+button{font:inherit;cursor:pointer;border:0;border-radius:999px;padding:11px 18px;font-weight:800;background:#ffb703;color:#231200;box-shadow:0 4px 18px rgba(255,150,0,.35)}
+button:active{transform:scale(.98)}
+button.ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}
+.tables{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 10px 2px}
+.tables button{padding:9px 13px;background:#241209;color:#ffd9a0;border:1px solid #7a4a1f;box-shadow:none;font-size:14px}
+.tables button.on{background:#ffb703;color:#231200;border-color:#ffb703}
+#focusWrap{max-width:1080px;margin:14px auto 6px;padding:0 12px;display:none}
+#focusWrap.show{display:block}
+.focusBar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.focusBar b{font-size:18px}
+.bigScreen{position:relative;aspect-ratio:16/9;background:#000;border:6px solid #1b1b1b;border-radius:14px;overflow:hidden;box-shadow:0 18px 60px rgba(0,0,0,.7),0 0 0 2px #4a2c14,0 0 42px rgba(255,140,0,.25)}
+.bigScreen iframe,.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.wall{max-width:1280px;margin:0 auto;padding:16px 12px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:900px){.wall{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:430px){.wall{grid-template-columns:1fr 1fr;gap:10px;padding:12px 8px}}
+.tv{background:linear-gradient(#2b160b,#180b05);border:1px solid #6b3d1a;border-radius:16px;padding:8px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+.tv.on{outline:3px solid #ffb703;box-shadow:0 0 28px rgba(255,183,3,.55)}
+.screen{position:relative;aspect-ratio:16/9;background:#000;border:4px solid #111;border-radius:10px;overflow:hidden}
+.screen .tap{position:absolute;inset:0;z-index:3;background:transparent;border-radius:0;box-shadow:none;padding:0}
+.badge{position:absolute;z-index:4;top:6px;left:6px;background:rgba(0,0,0,.72);color:#ffd166;font-size:11px;font-weight:900;letter-spacing:.08em;padding:4px 8px;border-radius:999px;pointer-events:none}
+.label{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 2px 2px}
+.label b{font-size:15px;white-space:nowrap}
+.label small{color:#d8c3a5;display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.next{background:#3a2110;color:#ffd9a0;border:1px solid #7a4a1f;box-shadow:none;padding:7px 10px;font-size:12px;flex:none}
+.ticker{margin:18px 0 0;background:#000;border-top:2px solid #ffb703;border-bottom:2px solid #ffb703;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:9px 0;font-weight:900;letter-spacing:.06em;color:#ffd166;animation:tick 38s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.floor{max-width:1080px;margin:0 auto;padding:20px 14px 34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.floor{grid-template-columns:1fr}}
+.card{background:rgba(0,0,0,.45);border:1px solid #6b3d1a;border-radius:16px;padding:16px}
+.card h3{margin:0 0 8px;font-size:17px}.card p{margin:0;color:#e8d5b5;line-height:1.5;font-size:14px}
+footer{text-align:center;color:#b99f7d;font-size:12px;padding:0 14px 30px;line-height:1.6}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(80px);background:#ffb703;color:#231200;font-weight:900;padding:12px 18px;border-radius:999px;transition:.3s;z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="brick">
+<header>
+ <div class="neon">SPORTS <span>BAR</span></div>
+ <div class="tag">🍺 Wall of screens. A different sport on every screen.</div>
+ <div class="sub">Pick your table, tap a screen — it goes big with sound. Official highlights only, no pirated live games.</div>
+ <div class="controls">
+  <button id="wallBtn">📺 Turn on the wall</button>
+  <button class="ghost" id="shareBtn">↗ Share the bar</button>
+  <button class="ghost" id="fsBtn">⛶ Full screen</button>
+ </div>
+ <div class="tables" id="tables" aria-label="Pick your table"></div>
+</header>
+
+<section id="focusWrap" aria-live="polite">
+ <div class="focusBar"><b id="focusTitle">Your table</b>
+  <span><button class="ghost" id="focusNext">⏭ Next highlight</button> <button class="ghost" id="focusClose">✕ Back to the wall</button></span>
+ </div>
+ <div class="bigScreen" id="bigScreen"></div>
+</section>
+
+<main class="wall" id="wall"></main>
+
+<div class="ticker"><div id="tickerText"></div></div>
+
+<section class="floor">
+ <div class="card"><h3>🪑 Pick your table</h3><p>Every table faces a different screen. Tap a table up top — or tap any TV on the wall — and that sport takes over the big screen with sound.</p></div>
+ <div class="card"><h3>📺 Every screen, different game</h3><p>Football, hoops, hockey, baseball, soccer, F1, tennis and golf, all playing at once like a real bar on a Sunday. Hit ⏭ on a TV to change its highlight.</p></div>
+ <div class="card"><h3>✅ Official highlights only</h3><p>Every screen is an official league or tour highlight, embedded the legal way. No pirated streams, no fake “live” games — just the good stuff, on every wall.</p></div>
+</section>
+
+<footer>Highlights belong to their leagues and tours and play through their official channels.<br>Tip your bartender. 🍻</footer>
+</div>
+<div id="toast"></div>
+
+<script>
+const SCREENS=[
+ {sport:"🏈 Football",table:"Table 1",src:"NFL",videos:["dqEHbQ9i1bI","PcIhkFSZA_k","_TACvHnbng8"]},
+ {sport:"🏀 Hoops",table:"Table 2",src:"NBA on NBC",videos:["bZ__J3cOy-0","vtC3YEumZRU","CT_jq5ZItqw"]},
+ {sport:"🏒 Hockey",table:"Table 3",src:"NHL",videos:["4JhPvy5zo3k","HTaaoqWyKtI","0szT-wQFxF8","Ou18LZHEddw"]},
+ {sport:"⚾ Baseball",table:"Table 4",src:"MLB teams",videos:["hypOD8m1YZI","XOcyR8qkKC4","Q-yF-NaIOck"]},
+ {sport:"⚽ Soccer",table:"Table 5",src:"Premier League",videos:["q2NAxZXM52w","QxFm3IAXOl0"]},
+ {sport:"🏎️ F1 Racing",table:"Table 6",src:"FORMULA 1",videos:["gYVEQWkpIMA","G_FfByX4QBI","vEg5tEG0kSw"]},
+ {sport:"🎾 Tennis",table:"Table 7",src:"Tennis TV",videos:["7d9hWKLCC4E","JxFhqkf0Xqs"]},
+ {sport:"⛳ Golf",table:"Table 8",src:"PGA TOUR",videos:["agsm-s-Fjug","S1hZrv04niM","BA7qumLMEm4"]},
+];
+let players=[],focusPlayer=null,focusIdx=-1,wallOn=false;
+const idx=SCREENS.map(()=>0);
+const wall=document.getElementById('wall'),tables=document.getElementById('tables');
+SCREENS.forEach((s,i)=>{
+ const d=document.createElement('div');d.className='tv';d.id='tv'+i;
+ d.innerHTML=`<div class="screen"><span class="badge">${s.table.toUpperCase()} • ${s.src.toUpperCase()}</span><div id="p${i}"></div><button class="tap" aria-label="Watch ${s.sport} big"></button></div>
+ <div class="label"><span><b>${s.sport}</b><small>Official highlights</small></span><button class="next" aria-label="Next ${s.sport} highlight">⏭ Next</button></div>`;
+ d.querySelector('.tap').onclick=()=>pickTable(i,true);
+ d.querySelector('.next').onclick=e=>{e.stopPropagation();nextVideo(i)};
+ wall.appendChild(d);
+ const t=document.createElement('button');t.textContent=`🪑 ${s.table} · ${s.sport}`;t.id='tab'+i;t.onclick=()=>pickTable(i,true);
+ tables.appendChild(t);
+});
+document.getElementById('tickerText').textContent=("  🏈 FOOTBALL  •  🏀 HOOPS  •  🏒 HOCKEY  •  ⚾ BASEBALL  •  ⚽ SOCCER  •  🏎️ F1  •  🎾 TENNIS  •  ⛳ GOLF  •  OFFICIAL HIGHLIGHTS ON EVERY SCREEN  •  PICK YOUR TABLE  •").repeat(2);
+
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function loadAPI(){if(window.YT&&YT.Player){startWall();return}const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}
+window.onYouTubeIframeAPIReady=()=>startWall();
+function makePlayer(el,video,muted,onErr){
+ return new YT.Player(el,{videoId:video,playerVars:{autoplay:1,mute:muted?1:0,controls:muted?0:1,rel:0,playsinline:1,modestbranding:1},
+  events:{onReady:e=>{if(muted)e.target.mute();e.target.playVideo()},
+          onStateChange:e=>{if(e.data===YT.PlayerState.ENDED){try{e.target.seekTo(0);e.target.playVideo()}catch(_){}}},
+          onError:onErr}});
+}
+function startWall(){
+ if(wallOn)return;wallOn=true;
+ document.getElementById('wallBtn').textContent='📺 Wall is on — tap a screen for sound';
+ SCREENS.forEach((s,i)=>{setTimeout(()=>{
+   players[i]=makePlayer('p'+i,s.videos[idx[i]],true,()=>nextVideo(i));
+ },i*450)});
+}
+function nextVideo(i){
+ idx[i]=(idx[i]+1)%SCREENS[i].videos.length;
+ const v=SCREENS[i].videos[idx[i]];
+ if(players[i]&&players[i].loadVideoById){players[i].loadVideoById(v);players[i].mute()}
+ if(focusIdx===i&&focusPlayer&&focusPlayer.loadVideoById){focusPlayer.loadVideoById(v);focusPlayer.unMute()}
+ toast(SCREENS[i].sport+' — next highlight ⏭');
+}
+function pickTable(i,scroll){
+ if(!wallOn){loadAPI()}
+ focusIdx=i;
+ document.querySelectorAll('.tv').forEach((e,j)=>e.classList.toggle('on',j===i));
+ document.querySelectorAll('.tables button').forEach((e,j)=>e.classList.toggle('on',j===i));
+ document.getElementById('focusTitle').textContent=`🪑 ${SCREENS[i].table} — ${SCREENS[i].sport} (sound on 🔊)`;
+ const wrap=document.getElementById('focusWrap');wrap.classList.add('show');
+ const big=document.getElementById('bigScreen');big.innerHTML='<div id="focusPlayer"></div>';
+ const build=()=>{focusPlayer=makePlayer('focusPlayer',SCREENS[i].videos[idx[i]],false,()=>nextVideo(i))};
+ if(window.YT&&YT.Player)build();else{const iv=setInterval(()=>{if(window.YT&&YT.Player){clearInterval(iv);build()}},300)}
+ if(scroll)wrap.scrollIntoView({behavior:'smooth',block:'start'});
+ toast(`You got ${SCREENS[i].table} — ${SCREENS[i].sport} 🍺`);
+}
+document.getElementById('wallBtn').onclick=()=>{loadAPI();toast('Wall on 📺 Every screen, different sport')};
+document.getElementById('focusNext').onclick=()=>{if(focusIdx>=0)nextVideo(focusIdx)};
+document.getElementById('focusClose').onclick=()=>{
+ document.getElementById('focusWrap').classList.remove('show');
+ document.getElementById('bigScreen').innerHTML='';focusPlayer=null;focusIdx=-1;
+ document.querySelectorAll('.tv,.tables button').forEach(e=>e.classList.remove('on'));
+ wall.scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('fsBtn').onclick=()=>{const el=document.getElementById('focusWrap').classList.contains('show')?document.getElementById('bigScreen'):document.documentElement;
+ if(el.requestFullscreen)el.requestFullscreen().catch(()=>toast('Full screen not allowed here'))};
+document.getElementById('shareBtn').onclick=async()=>{
+ const data={title:'SPORTS BAR — Wall of Screens',text:'🍺 A wall of screens, a different sport on every screen. Pick your table:',url:location.href};
+ try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);toast('Link copied — send it to the crew 🍻')}}catch(_){}
+};
+// Wall lights up on its own (muted, like a real bar). Sound starts when you pick a table.
+loadAPI();
+</script>
+</body>
+</html>
